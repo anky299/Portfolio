@@ -14,7 +14,7 @@ import { CertModal } from '@/components/ui/CertModal';
 import { JourneyDigitalPath } from '@/components/visuals/JourneyDigitalPath';
 import { CertificationsHologram } from '@/components/visuals/CertificationsHologram';
 import { AchievementsChamber } from '@/components/visuals/AchievementsChamber';
-import { GraduationCap, Award, Trophy, MapPin, Calendar, CheckCircle2, ArrowRight, Eye } from 'lucide-react';
+import { GraduationCap, Award, Trophy, MapPin, Calendar, CheckCircle2, ArrowRight, Eye, ExternalLink } from 'lucide-react';
 
 export function EducationSection() {
   const [selectedCert, setSelectedCert] = useState<CertificationRecord | null>(null);
@@ -192,20 +192,39 @@ export function EducationSection() {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                  <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
                     <span className="font-mono-code text-[10px] text-emerald-400 flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" />
                       <span>VERIFIED RECORD</span>
                     </span>
 
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setSelectedCert(cert)}
-                      icon={<Eye className="w-3.5 h-3.5" />}
-                    >
-                      VIEW CREDENTIAL
-                    </Button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {cert.certificateUrl && (
+                        <a
+                          href={cert.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`View ${cert.title} certificate`}
+                        >
+                          <Button
+                            variant="glow"
+                            size="sm"
+                            icon={<ExternalLink className="w-3.5 h-3.5" />}
+                          >
+                            View Certificate ↗
+                          </Button>
+                        </a>
+                      )}
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelectedCert(cert)}
+                        icon={<Eye className="w-3.5 h-3.5" />}
+                      >
+                        DETAILS
+                      </Button>
+                    </div>
                   </div>
                 </Card>
               </motion.div>

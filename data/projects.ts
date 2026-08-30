@@ -10,8 +10,8 @@ export interface DetailedProject {
   technologies: string[];
   category: 'Full Stack Systems' | 'Web Applications' | 'Data & Visualizations';
   featured: boolean;
-  githubUrl?: string;
-  liveUrl?: string;
+  githubUrl?: string | null;
+  liveUrl?: string | null;
   architectureHighlights: string[];
   whatILearned: string[];
   visualType: 'roomsync' | 'habitflow' | 'weatherwatcher';
@@ -21,7 +21,7 @@ export const projectsData: DetailedProject[] = [
   {
     id: 'roomsync',
     number: '01',
-    title: 'RoomSync',
+    title: 'SyncRoom',
     subtitle: 'Room-Based Synchronized Listening Platform',
     tagline: 'Real-time media synchronization platform enabling friends to listen together across devices with host controls and latency management.',
     problem: 'Friends wanted to listen to the same music together in real time across different locations and devices, but manual playback synchronization caused constant timing drift and lag.',
@@ -50,6 +50,8 @@ export const projectsData: DetailedProject[] = [
     ],
     category: 'Full Stack Systems',
     featured: true,
+    githubUrl: 'https://github.com/anky299/SyncRoom',
+    liveUrl: 'https://sync-room-eftf.vercel.app/',
     architectureHighlights: [
       'Built a latency-control algorithm compensating for client network jitter',
       'Designed host authorization workflow for room media state mutation',
@@ -65,7 +67,7 @@ export const projectsData: DetailedProject[] = [
   {
     id: 'habitflow',
     number: '02',
-    title: 'HabitFlow',
+    title: 'HabbitFlow',
     subtitle: 'Habit-Tracking & Analytics Application',
     tagline: 'Data-driven habit tracker with streak visualization, progress analytics, and competitive social challenges.',
     problem: 'Maintaining long-term consistency in personal habits is difficult without structured visualization, social accountability, and progress feedback.',
@@ -89,6 +91,8 @@ export const projectsData: DetailedProject[] = [
     ],
     category: 'Web Applications',
     featured: false,
+    githubUrl: 'https://github.com/anky299/HabbitFlow',
+    liveUrl: null,
     architectureHighlights: [
       'FastAPI asynchronous backend endpoints for metric aggregation',
       'PostgreSQL relational schema with indexed streak tracking tables',
@@ -104,7 +108,7 @@ export const projectsData: DetailedProject[] = [
   {
     id: 'weatherwatcher',
     number: '03',
-    title: 'WeatherWatcher',
+    title: 'Weather Anomaly Detector',
     subtitle: 'Location-Search Weather & Anomaly Tool',
     tagline: 'Interactive weather visualization tool featuring historical average comparisons, anomaly detection, and 3D WebGL Earth visualization.',
     problem: 'Standard weather applications present static current temperatures without context on historical averages or localized weather anomaly detection.',
@@ -128,6 +132,8 @@ export const projectsData: DetailedProject[] = [
     ],
     category: 'Data & Visualizations',
     featured: false,
+    githubUrl: 'https://github.com/anky299/weather-anomaly-detection',
+    liveUrl: 'https://weather-watcher-two.vercel.app/',
     architectureHighlights: [
       'Flask backend handling third-party OpenWeather API rate limiting and response caching',
       'Three.js WebGL sphere rendering global location coordinates dynamically',

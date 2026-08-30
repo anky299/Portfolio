@@ -150,19 +150,29 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Action Links or Verification Status */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800/80">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {project.githubUrl ? (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} GitHub repository`}
+                >
                   <Button variant="primary" size="md" icon={<Github className="w-4 h-4" />}>
-                    GITHUB REPOSITORY
+                    GitHub
                   </Button>
                 </a>
               ) : null}
 
               {project.liveUrl ? (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} live demo`}
+                >
                   <Button variant="glow" size="md" icon={<ExternalLink className="w-4 h-4" />}>
-                    LIVE DEMO
+                    Live Demo
                   </Button>
                 </a>
               ) : null}

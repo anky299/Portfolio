@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CertificationRecord } from '@/data/certifications';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { X, Award, Calendar, ShieldCheck, CheckCircle } from 'lucide-react';
+import { X, Award, Calendar, ShieldCheck, CheckCircle, ExternalLink } from 'lucide-react';
 
 interface CertModalProps {
   cert: CertificationRecord | null;
@@ -106,7 +106,22 @@ export function CertModal({ cert, onClose }: CertModalProps) {
           </div>
 
           {/* Footer Action */}
-          <div className="pt-4 border-t border-slate-800/80 flex justify-end">
+          <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            {cert.certificateUrl ? (
+              <a
+                href={cert.certificateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${cert.title} certificate`}
+              >
+                <Button variant="glow" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
+                  View Certificate ↗
+                </Button>
+              </a>
+            ) : (
+              <div />
+            )}
+
             <Button variant="ghost" size="sm" onClick={onClose}>
               CLOSE VIEWER
             </Button>

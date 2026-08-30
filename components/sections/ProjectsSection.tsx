@@ -11,7 +11,7 @@ import { projectsData, DetailedProject } from '@/data/projects';
 import { RoomSyncVisual, HabitFlowVisual, WeatherWatcherVisual } from '@/components/ui/ProjectVisuals';
 import { ProjectModal } from '@/components/ui/ProjectModal';
 import { Projects3DLandscape } from '@/components/visuals/Projects3DLandscape';
-import { Layers, ArrowRight, Sparkles, FolderGit2 } from 'lucide-react';
+import { Layers, ArrowRight, Sparkles, FolderGit2, Github, ExternalLink } from 'lucide-react';
 
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<DetailedProject | null>(null);
@@ -49,7 +49,7 @@ export function ProjectsSection() {
 
         {/* Projects Showcase Container */}
         <div className="space-y-16">
-          {/* FEATURED PROJECT 01 — RoomSync (Full-width Asymmetrical Hero Layout) */}
+          {/* FEATURED PROJECT 01 — SyncRoom (Full-width Asymmetrical Hero Layout) */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ export function ProjectsSection() {
                     </ul>
                   </motion.div>
 
-                  {/* Tech Badges & Inspect Button */}
+                  {/* Tech Badges & Action Buttons */}
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800/80">
                     <div className="flex flex-wrap gap-2">
                       {roomSync.technologies.slice(0, 6).map((tech) => (
@@ -134,13 +134,41 @@ export function ProjectsSection() {
                       ))}
                     </div>
 
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      icon={<ArrowRight className="w-3.5 h-3.5" />}
-                    >
-                      INSPECT PROJECT
-                    </Button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {roomSync.githubUrl && (
+                        <a
+                          href={roomSync.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`View ${roomSync.title} GitHub repository`}
+                        >
+                          <Button variant="outline" size="sm" icon={<Github className="w-3.5 h-3.5" />}>
+                            GitHub
+                          </Button>
+                        </a>
+                      )}
+                      {roomSync.liveUrl && (
+                        <a
+                          href={roomSync.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          aria-label={`View ${roomSync.title} live demo`}
+                        >
+                          <Button variant="glow" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
+                            Live Demo
+                          </Button>
+                        </a>
+                      )}
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        icon={<ArrowRight className="w-3.5 h-3.5" />}
+                      >
+                        INSPECT PROJECT
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -158,9 +186,9 @@ export function ProjectsSection() {
             </Card>
           </motion.div>
 
-          {/* SECONDARY PROJECTS GRID (2 Columns: HabitFlow & WeatherWatcher) */}
+          {/* SECONDARY PROJECTS GRID (2 Columns: HabbitFlow & Weather Anomaly Detector) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* PROJECT 02 — HabitFlow */}
+            {/* PROJECT 02 — HabbitFlow */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -199,7 +227,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between gap-4 mt-6">
+                <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 mt-6">
                   <div className="flex flex-wrap gap-1.5">
                     {habitFlow.technologies.slice(0, 4).map((tech) => (
                       <Badge key={tech} variant="slate" size="sm">
@@ -208,18 +236,46 @@ export function ProjectsSection() {
                     ))}
                   </div>
 
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    icon={<ArrowRight className="w-3.5 h-3.5" />}
-                  >
-                    INSPECT
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {habitFlow.githubUrl && (
+                      <a
+                        href={habitFlow.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View ${habitFlow.title} GitHub repository`}
+                      >
+                        <Button variant="outline" size="sm" icon={<Github className="w-3.5 h-3.5" />}>
+                          GitHub
+                        </Button>
+                      </a>
+                    )}
+                    {habitFlow.liveUrl && (
+                      <a
+                        href={habitFlow.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View ${habitFlow.title} live demo`}
+                      >
+                        <Button variant="glow" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
+                          Live Demo
+                        </Button>
+                      </a>
+                    )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      icon={<ArrowRight className="w-3.5 h-3.5" />}
+                    >
+                      INSPECT
+                    </Button>
+                  </div>
                 </div>
               </Card>
             </motion.div>
 
-            {/* PROJECT 03 — WeatherWatcher */}
+            {/* PROJECT 03 — Weather Anomaly Detector */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -258,7 +314,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-slate-800/80 flex items-center justify-between gap-4 mt-6">
+                <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 mt-6">
                   <div className="flex flex-wrap gap-1.5">
                     {weatherWatcher.technologies.slice(0, 4).map((tech) => (
                       <Badge key={tech} variant="slate" size="sm">
@@ -267,13 +323,41 @@ export function ProjectsSection() {
                     ))}
                   </div>
 
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    icon={<ArrowRight className="w-3.5 h-3.5" />}
-                  >
-                    INSPECT
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {weatherWatcher.githubUrl && (
+                      <a
+                        href={weatherWatcher.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View ${weatherWatcher.title} GitHub repository`}
+                      >
+                        <Button variant="outline" size="sm" icon={<Github className="w-3.5 h-3.5" />}>
+                          GitHub
+                        </Button>
+                      </a>
+                    )}
+                    {weatherWatcher.liveUrl && (
+                      <a
+                        href={weatherWatcher.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View ${weatherWatcher.title} live demo`}
+                      >
+                        <Button variant="glow" size="sm" icon={<ExternalLink className="w-3.5 h-3.5" />}>
+                          Live Demo
+                        </Button>
+                      </a>
+                    )}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      icon={<ArrowRight className="w-3.5 h-3.5" />}
+                    >
+                      INSPECT
+                    </Button>
+                  </div>
                 </div>
               </Card>
             </motion.div>
